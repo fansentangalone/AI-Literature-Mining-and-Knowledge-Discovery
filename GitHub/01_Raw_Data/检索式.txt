@@ -1,0 +1,5 @@
+CNKI：
+(SU='脑电信号' OR SU='脑电图' OR SU='脑电' OR SU='EEG') AND (SU='深度学习' OR SU='深度神经网络')
+
+WoS:
+TI=(EEG OR electroencephalogra* OR "brain electrical activity") AND TI=("deep learning" OR "deep neural network*") AND DOP=2024-01-01/2026-05-31

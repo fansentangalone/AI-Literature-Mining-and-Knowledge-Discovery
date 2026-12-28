@@ -1,0 +1,31 @@
+id	label	weight<Occurrences>	score<Avg. pub. year>
+1	CNN	65	2024.9846
+2	BCI	50	2024.76
+3	brain modeling	40	2024.75
+4	machine learning	36	2024.8056
+5	LSTM	30	2025.1333
+6	emotion recognition	26	2024.6154
+7	feature extraction	26	2024.5769
+8	motor imagery	25	2024.8
+9	epilepsy	20	2024.75
+10	accuracy	18	2025.1111
+11	classification	18	2024.6111
+12	transformer	14	2025.0714
+13	seizure detection	13	2024.8462
+14	deep neural network	12	2024.5
+15	sleep staging	11	2025.1818
+16	training	11	2024.8182
+17	Alzheimer's disease	10	2025.0
+18	artificial intelligence	10	2024.8
+19	decoding	10	2025.0
+20	data models	9	2024.7778
+21	electrodes	9	2024.8889
+22	epileptic seizure	9	2024.8889
+23	recording	8	2024.625
+24	schizophrenia	8	2025.125
+25	signal processing	8	2024.75
+26	transfer learning	8	2024.625
+27	motors	7	2024.7143
+28	seizure prediction	7	2025.0
+29	sleep	7	2024.5714
+30	spectrogram	7	2025.0
