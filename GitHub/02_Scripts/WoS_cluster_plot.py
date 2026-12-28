@@ -1,5 +1,5 @@
 """独立运行本文件，从 VOSviewer 保存的 WoS_map.txt 生成本库的关键词聚类图。
-依赖 matplotlib。把脚本放进项目的 code 文件夹，或直接放在对应的 map.txt 旁。
+依赖 matplotlib。把脚本放进项目的 02_Scripts 文件夹，或直接放在对应的 map.txt 旁。
 图中每个数是含该词的文献篇数。一篇文献可对应多个关键词，不能将条形相加作总篇数。
 """
 from pathlib import Path
@@ -26,16 +26,16 @@ from matplotlib import font_manager
 
 def 确定路径():
     这里 = Path(__file__).resolve().parent
-    项目 = 这里.parent if 这里.name.lower() == "code" else 这里
+    项目 = 这里.parent if 这里.name.lower() == "02_scripts" else 这里
     文件名 = 数据库 + "_map.txt"
-    来源 = 项目 / "figure" / "关键词共现" / 文件名
+    来源 = 项目 / "03_Figures" / "关键词共现" / 文件名
     if not 来源.is_file():
         来源 = 这里 / 文件名
         if not 来源.is_file():
-            raise FileNotFoundError(f"请把 {文件名} 放在项目的 figure/关键词共现 或脚本旁边。")
-        if 这里.parent.name == "figure":
+            raise FileNotFoundError(f"请把 {文件名} 放在项目的 03_Figures/关键词共现 或脚本旁边。")
+        if 这里.parent.name == "03_Figures":
             项目 = 这里.parent.parent
-    return 来源, 项目 / "figure" / "关键词聚类"
+    return 来源, 项目 / "03_Figures" / "关键词聚类"
 
 
 def 读取数据(来源):

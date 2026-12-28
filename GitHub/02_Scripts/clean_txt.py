@@ -1,4 +1,4 @@
-"""第一课：将指定的两份 TXT 转成 Excel。用 PyCharm 打开并运行本文件。
+"""读取原始题录，按本次筛选记录生成本地 Excel 工作簿。
 本次筛选依据论文附录 A。只需要 Python 和 openpyxl，无需联网。
 """
 import hashlib
@@ -11,18 +11,18 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-# 脚本在 code 里，向上两层得到 AI courses。
+# 脚本位于 02_Scripts，以其父目录为项目目录。
 项目目录 = Path(__file__).resolve().parent.parent
-数据目录 = 项目目录 / "date"
+数据目录 = 项目目录 / "01_Raw_Data"
 知网文件 = "CNKI-20261227133720435.txt"
 英文文件 = "savedrecs.txt"
 
 
 def 找文件(文件名):
-    """只从项目的 date 文件夹读取两份原始 TXT。"""
+    """只从项目的 01_Raw_Data 文件夹读取两份原始 TXT。"""
     路径 = 数据目录 / 文件名
     if not 路径.is_file():
-        raise FileNotFoundError(f"未找到 {路径}，请检查文件名和 date 文件夹。")
+        raise FileNotFoundError(f"未找到 {路径}，请检查 01_Raw_Data 中的文件名。")
     return 路径
 
 
@@ -172,8 +172,8 @@ def 保存表格(纳入文章):
         for i, 宽 in enumerate(宽度, 1):
             表.column_dimensions[get_column_letter(i)].width = 宽
 
-    # 结果保存到项目下的清洗结果文件夹。再次运行会更新同名工作簿。
-    输出 = 项目目录 / "清洗结果"
+    # 结果保存到项目下的 04_筛选结果 文件夹。再次运行会更新同名工作簿。
+    输出 = 项目目录 / "04_筛选结果"
     输出.mkdir(exist_ok=True)
     文件 = 输出 / "脑电文献清洗与统计.xlsx"
     临时文件 = 输出 / "写入中.xlsx"

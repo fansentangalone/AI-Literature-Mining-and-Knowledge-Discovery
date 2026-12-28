@@ -1,7 +1,7 @@
-"""放入 AI courses/code 后运行，将 Excel 中的规范关键词导出为 VOSviewer 文件。
+"""放入 02_Scripts 后运行，将 Excel 中的规范关键词导出为 VOSviewer 文件。
 
-输入：清洗结果/脑电文献清洗与统计.xlsx → 关键词拆行
-输出：figure/关键词共现/ 下的四个 TXT 文件
+输入：04_筛选结果/脑电文献清洗与统计.xlsx → 关键词拆行
+输出：03_Figures/关键词共现/ 下的四个 TXT 文件
 依赖：openpyxl，与 clean_txt.py 相同。
 """
 
@@ -16,8 +16,8 @@ from openpyxl import load_workbook
 
 # 1. 按项目目录定位文件。PyCharm 的工作目录可以是任意文件夹。
 项目目录 = Path(__file__).resolve().parent.parent
-输入文件 = 项目目录 / "清洗结果" / "脑电文献清洗与统计.xlsx"
-输出目录 = 项目目录 / "figure" / "关键词共现"
+输入文件 = 项目目录 / "04_筛选结果" / "脑电文献清洗与统计.xlsx"
+输出目录 = 项目目录 / "03_Figures" / "关键词共现"
 
 # 每个词至少出现在多少篇文献中才有资格进入网络。
 最低词频 = {"CNKI": 3, "WoS": 7}
@@ -27,7 +27,7 @@ from openpyxl import load_workbook
 def 读取关键词():
     """按数据库和文献编号汇总。同一篇文章的同一个规范词只记录一次。"""
     if not 输入文件.is_file():
-        raise FileNotFoundError(f"请确认脚本放在 code 文件夹，并检查 Excel 路径：{输入文件}")
+        raise FileNotFoundError(f"请确认脚本放在 02_Scripts 文件夹，并检查 Excel 路径：{输入文件}")
 
     各库关键词 = {库: defaultdict(set) for 库 in 最低词频}
     各库年份 = {库: {} for 库 in 最低词频}

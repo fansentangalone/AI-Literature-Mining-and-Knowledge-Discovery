@@ -1,7 +1,6 @@
-"""用 PyCharm 运行。脚本从清洗结果目录下的 Excel 工作簿统计篇数，生成年度折线图。"""
+"""用 PyCharm 运行。脚本从 04_筛选结果 目录下的 Excel 工作簿统计篇数，生成年度折线图。"""
 from pathlib import Path
 from collections import Counter
-import csv
 import os
 import sys
 
@@ -9,9 +8,9 @@ from openpyxl import load_workbook
 import matplotlib.pyplot as plt
 
 # 1. 不依赖 PyCharm 的工作目录。先运行同目录下的 clean_txt.py。
-# 脚本的上一级是 code，再上一级是项目目录。
+# 脚本的上一级是 02_Scripts，再上一级是项目目录。
 folder = Path(__file__).resolve().parent.parent
-source = folder / "清洗结果" / "脑电文献清洗与统计.xlsx"
+source = folder / "04_筛选结果" / "脑电文献清洗与统计.xlsx"
 
 # 默认画一张双库对比图。改为 True 时，另外生成 CNKI、WoS 两张单独的图。
 分库绘图 = False
@@ -21,10 +20,8 @@ source = folder / "清洗结果" / "脑电文献清洗与统计.xlsx"
 
 
 def 保存图组(图组, 任务名):
-    """一次运行产生一张图时直接放入 figure，多张图时自动按任务分目录。"""
-    目录 = folder / "figure"
-    if len(图组) > 1:
-        目录 = 目录 / 任务名
+    """年度图保存至 03_Figures/年度发文量。"""
+    目录 = folder / "03_Figures" / 任务名
     目录.mkdir(parents=True, exist_ok=True)
     for 图名, 图片 in 图组.items():
         文件 = 目录 / f"{图名}.png"
@@ -101,13 +98,8 @@ if 分库绘图:
         图组[f"{数据库}_年度发文量"] = 绘制年度图([数据库])
 
 output = 保存图组(图组, "年度发文量")
-with (output / "年度统计.csv").open("w", encoding="utf-8-sig", newline="") as f:
-    writer = csv.writer(f)
-    writer.writerow(["统计年", "CNKI", "WoS"])
-    for year in years + ["缺年"]:
-        line = [year, counts["CNKI"][year], counts["WoS"][year]]
-        print(*line)
-        writer.writerow(line)
+for year in years + ["缺年"]:
+    print(year, counts["CNKI"][year], counts["WoS"][year])
 
 if 自动预览 and "--no-show" not in sys.argv:
     if plt.get_backend().lower() == "agg":
